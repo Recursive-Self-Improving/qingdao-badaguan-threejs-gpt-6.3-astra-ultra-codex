@@ -15,6 +15,10 @@ npm run dev
 - `npm run preview` 在本機預覽正式建置。
 - `npm run offline` 另行產生可直接開啟的 `dist/Badaguan.html`，內含程式、字型與素材，可在無網路的環境使用。
 
+## 部署到 GitHub Pages
+
+在儲存庫的 **Settings → Pages → Build and deployment** 將 **Source** 設為 **GitHub Actions**。推送到 `master` 時會自動建置並部署 `dist/`，也可在 **Actions → Deploy to GitHub Pages → Run workflow** 手動部署。
+
 ## 操作
 
 | 動作 | 操作方式 |
