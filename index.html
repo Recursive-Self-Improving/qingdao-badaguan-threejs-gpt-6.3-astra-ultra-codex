@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#344234" />
+    <title>青島八大關 · 海岸漫遊</title>
+    <link rel="icon" href="/src/mark.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <canvas id="world" tabindex="0" aria-label="八大關景觀，以滑鼠拖曳轉向，W A S D 移動"></canvas>
+      <div id="joystick" hidden><div></div></div>
+      <div id="fade"></div>
+      <div id="interface">
+        <header>
+          <div class="title">
+            <h1>青岛八大关<span>漫遊</span></h1>
+            <div lang="en">QINGDAO <i></i> BADAGUAN</div>
+          </div>
+          <div class="tools">
+            <div class="glass times" role="group" aria-label="光線">
+              <button data-icon="sun" aria-label="午後" aria-pressed="true" id="day"></button>
+              <button data-icon="sunset" aria-label="黃昏" aria-pressed="false" id="dusk"></button>
+            </div>
+            <button
+              class="glass"
+              data-icon="mute"
+              id="sound"
+              aria-label="開啟環境音"
+              aria-pressed="false"
+            ></button>
+            <button class="glass" data-icon="fullscreen" id="full" aria-label="全螢幕"></button>
+            <button
+              class="glass"
+              data-icon="help"
+              id="guide"
+              aria-label="操作說明"
+              aria-haspopup="dialog"
+            ></button>
+          </div>
+        </header>
+        <footer>
+          <div class="hint">
+            <div>
+              <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span
+              >移動
+            </div>
+            <div><span data-icon="mouse"></span>拖曳視角</div>
+          </div>
+          <nav aria-label="前往景點"></nav>
+          <button id="compass" aria-label="回到目前景點起點">
+            <svg viewBox="-45 -45 90 90" aria-hidden="true">
+              <circle r="42" stroke="#fff9" stroke-width=".8" fill="#19252330" />
+              <g id="dial">
+                <g id="ticks"></g>
+                <text y="-27" text-anchor="middle" fill="white" font-size="12" font-weight="600">N</text>
+                <path d="M0 -21L5 0L-5 0Z" fill="#ff674d" />
+                <path d="M0 21L5 0L-5 0Z" fill="white" />
+                <path d="M0 21L5 0L0 -21Z" fill="#0003" />
+              </g>
+            </svg>
+          </button>
+        </footer>
+      </div>
+      <div id="loading" role="status">
+        <span>漫遊八大關</span>
+        <div></div>
+      </div>
+      <dialog aria-labelledby="guide-title">
+        <button id="close" data-icon="close" aria-label="關閉"></button>
+        <h2 id="guide-title">漫遊指南</h2>
+        <dl>
+          <dt>移動</dt>
+          <dd>W A S D　或按住滑鼠右鍵前進</dd>
+          <dt>轉動視角</dt>
+          <dd>滑鼠拖曳　或方向鍵 ↑ ↓ ← →</dd>
+          <dt>加速</dt>
+          <dd>移動時按住 Shift</dd>
+          <dt>拉近與拉遠</dt>
+          <dd>滑鼠滾輪　或 + / −</dd>
+          <dt>切換景點</dt>
+          <dd>點選下方景點　或數字鍵 1 – 4</dd>
+          <dt>重設視角</dt>
+          <dd>點選指南針　或按 R</dd>
+          <dt>隱藏介面</dt>
+          <dd>按 H 隱藏，再按一次還原</dd>
+        </dl>
+        <p class="touch-help">
+          在左側滑動可行走，在右側拖曳可轉向。用雙指在右側捏合縮放，點選下方縮圖切換景點，輕觸指南針回到起點。
+        </p>
+        <p class="note">依青島八大關的建築、街樹與海岸設計，街道位置與距離經過調整。</p>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
